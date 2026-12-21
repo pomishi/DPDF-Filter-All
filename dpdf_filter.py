@@ -3,7 +3,9 @@ import ctypes
 import json
 import os
 import sys
+import subprocess
 import threading
+import time
 from pathlib import Path
 
 if getattr(sys, "frozen", False):  # PyInstaller build: use the model bundled next to the exe, never download
@@ -121,6 +123,12 @@ class Filter:
         self.out.close()
 
 
+def voicemeeter_pids():
+    out = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True,
+                         creationflags=subprocess.CREATE_NO_WINDOW).stdout
+    return {line.split('","')[1] for line in out.splitlines() if line.lower().startswith('"voicemeeter')}
+
+
 def icon_image(on):
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -144,17 +152,35 @@ def main():
         state["f"].enabled = not state["f"].enabled
         refresh(icon)
 
-    def reload(icon, _):
-        state["f"].stop()
-        state["f"] = Filter(load_config())
-        state["f"].start()
-        refresh(icon)
+    def reload(icon, _=None):
+        with reload_lock:
+            enabled = state["f"].enabled
+            state["f"].stop()
+            sd._terminate()  # re-scan audio devices; PortAudio caches the list from startup
+            sd._initialize()
+            state["f"] = Filter(load_config())
+            state["f"].enabled = enabled
+            state["f"].start()
+            refresh(icon)
+
+    def watch_voicemeeter(icon):
+        # Voicemeeter recreates its virtual devices when it (re)starts, e.g. after us at boot,
+        # which leaves our stream silently writing nowhere. Reconnect whenever its process changes.
+        seen = voicemeeter_pids()
+        while True:
+            time.sleep(5)
+            now = voicemeeter_pids()
+            if now != seen and now:
+                time.sleep(3)  # let its audio engine come up
+                reload(icon)
+            seen = now
 
     def quit_(icon, _):
         state["f"].stop()
         icon.stop()
 
-    pystray.Icon(
+    reload_lock = threading.Lock()
+    icon = pystray.Icon(
         "dpdf_filter", icon_image(True), f"{APP}: on",
         menu=pystray.Menu(
             pystray.MenuItem("Noise filter enabled", toggle, checked=lambda _: state["f"].enabled, default=True),
@@ -162,7 +188,9 @@ def main():
             pystray.MenuItem("Reload settings", reload),
             pystray.MenuItem("Quit", quit_),
         ),
-    ).run()
+    )
+    threading.Thread(target=watch_voicemeeter, args=(icon,), daemon=True).start()
+    icon.run()
 
 
 if __name__ == "__main__":

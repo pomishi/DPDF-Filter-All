@@ -1,6 +1,6 @@
 ; Inno Setup script: builds Output\DPDF-Filter-Setup.exe from the PyInstaller folder in dist\
 #define AppName "DPDF Filter"
-#define AppVersion "1.0.1"
+#define AppVersion "1.0.2"
 
 [Setup]
 AppId={{6C1E2D4A-8F3B-4B7E-9A1D-5C2E9B7F1A01}

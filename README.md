@@ -114,6 +114,7 @@ Device names are matched against **Windows WASAPI** devices. They appear in *Sou
 | "No output device matching..." | The `output` name in `config.json` doesn't match. Copy part of the exact name from Windows sound settings. |
 | Wrong microphone is used | Set `"input"` to part of your mic's name and reload. |
 | Mic unplugged or replugged | Tray icon → **Reload settings**. |
+| No voice on B1 after a reboot | Fixed in v1.0.2: DPDF Filter reconnects automatically when Voicemeeter starts or restarts. On older versions, use **Reload settings**. |
 
 ## 🧱 Build from source
 
