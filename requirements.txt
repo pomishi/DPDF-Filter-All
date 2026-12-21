@@ -1,0 +1,4 @@
+dpdfnet
+sounddevice
+pystray
+pillow
