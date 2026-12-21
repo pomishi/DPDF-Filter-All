@@ -63,7 +63,7 @@ By default DPDF Filter sends clean audio to **Voicemeeter Input** (the first *Vi
 
 Then in **Discord / OBS / Teams / Zoom**, choose **`Voicemeeter Out B1`** as the microphone.
 
-> ⚠️ If your Windows *default recording device* is `Voicemeeter Out B1`, set `"input"` in the settings to your real mic's name (see below). DPDF Filter refuses to record from a Voicemeeter/VB-Cable device, because that would feed its own output back into it.
+> ℹ️ DPDF Filter never records from a Voicemeeter/VB-Cable device, because that would feed its own output back into it. If your Windows *default recording device* is virtual (e.g. `Voicemeeter Out B1`), it picks the first real microphone instead. To choose a specific one, set `"input"` (see below).
 
 ### Option B: VB-Cable
 
@@ -87,7 +87,7 @@ Tray icon → **Edit settings** opens `%APPDATA%\DPDF Filter\config.json`. After
 
 | Key | What it does |
 | --- | --- |
-| `input` | Part of your **real** microphone's name, case-insensitive (e.g. `"fifine"`, `"PRO X"`, `"Blue Yeti"`). Empty `""` uses the Windows default recording device. |
+| `input` | Part of your **real** microphone's name, case-insensitive (e.g. `"fifine"`, `"PRO X"`, `"Blue Yeti"`). Empty `""` (or a name that isn't found) uses the Windows default recording device, or the first real microphone if the default is virtual. |
 | `output` | Part of the virtual device that receives the clean audio (e.g. `"Voicemeeter Input"`, `"Voicemeeter AUX Input"`, `"CABLE Input"`). |
 | `model` | Neural model. Keep `dpdfnet2_48khz_hr`: it is the one bundled in the installer. |
 | `attn_limit_db` | Noise reduction strength. `0` = remove as much noise as possible. `12`–`20` = leave a little background so the voice sounds more natural (try this if your voice sounds cut or robotic). |
@@ -111,8 +111,8 @@ Device names are matched against **Windows WASAPI** devices. They appear in *Sou
 | Others hear noise anyway | The raw mic is also reaching B1: turn **B1 off** on your real mic's strip. Check that your app uses `Voicemeeter Out B1`. |
 | Voice sounds cut or robotic | Set `"attn_limit_db": 12` and reload. |
 | Voice too quiet | Raise the fader of the `Voicemeeter Input` strip, or raise the mic level in Windows sound settings. |
-| "No input/output device matching..." | The name in `config.json` doesn't match. Copy part of the exact name from Windows sound settings. |
-| "Input is a virtual device" | Set `"input"` to your real microphone instead of the Windows default. |
+| "No output device matching..." | The `output` name in `config.json` doesn't match. Copy part of the exact name from Windows sound settings. |
+| Wrong microphone is used | Set `"input"` to part of your mic's name and reload. |
 | Mic unplugged or replugged | Tray icon → **Reload settings**. |
 
 ## 🧱 Build from source

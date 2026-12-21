@@ -62,6 +62,19 @@ def find_device(name, kind):
 LOOP_NAMES = ("voicemeeter", "cable output", "vb-audio")
 
 
+def find_mic(name):
+    """Real (non-virtual) WASAPI mic: name match, else the Windows default, else the first real mic."""
+    wasapi = next(i for i, h in enumerate(sd.query_hostapis()) if "WASAPI" in h["name"])
+    real = [i for i, d in enumerate(sd.query_devices())
+            if d["hostapi"] == wasapi and d["max_input_channels"] > 0
+            and not any(v in d["name"].lower() for v in LOOP_NAMES)]
+    if not real:
+        fail(f"No real microphone found.\n\nPlug one in, then use Reload settings.")
+    named = [i for i in real if name and name.lower() in sd.query_devices(i)["name"].lower()]
+    default = sd.query_hostapis(wasapi)["default_input_device"]
+    return (named or [default if default in real else real[0]])[0]
+
+
 class Filter:
     def __init__(self, cfg):
         self.enabled = True
@@ -74,10 +87,7 @@ class Filter:
         self.lock = threading.Lock()
         out_dev = find_device(cfg["output"], "output")
         self.out_ch = sd.query_devices(out_dev)["max_output_channels"]
-        in_dev = find_device(cfg["input"], "input")
-        in_name = sd.query_devices(in_dev)["name"]
-        if any(v in in_name.lower() for v in LOOP_NAMES):
-            fail(f"Input is a virtual device ({in_name}).\n\nSet \"input\" to your real microphone in\n{CONFIG}")
+        in_dev = find_mic(cfg["input"])
         self.inp = sd.InputStream(device=in_dev, samplerate=SR, blocksize=BLOCK,
                                   channels=1, dtype="float32", latency="low", callback=self.on_input)
         self.out = sd.OutputStream(device=out_dev, samplerate=SR, blocksize=BLOCK,
