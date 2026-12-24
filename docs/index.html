@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPDF Filter: audio examples</title>
+<meta name="description" content="Before and after audio examples of DPDF Filter, real-time microphone noise removal for Windows.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--fg:light-dark(#1f2328,#e6edf3);--mut:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#30363d);--link:light-dark(#0969da,#4493f8)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:48px 20px}
+h1{font-size:2.2rem;line-height:1.2;margin:0 0 8px} h2{font-size:1.3rem;margin:0}
+p{margin:6px 0 14px} a{color:var(--link)}
+section{border-top:1px solid var(--line);padding:32px 0}
+img{width:100%;height:auto;border-radius:8px;display:block}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+figure{margin:0} figcaption{font-weight:600;margin-bottom:4px} audio{width:100%}
+.m,footer{color:var(--mut);font-size:.9rem} .m{margin:12px 0 0}
+</style>
+</head>
+<body><main>
+  <h1>Hear DPDF Filter</h1>
+  <p>Real recordings, processed in 10 ms blocks with the same model and streaming code the app uses. Headphones recommended.</p>
+  <p><a href="https://github.com/pomishi/DPDF-Filter-All">Source and setup guide</a> · <a href="https://github.com/pomishi/DPDF-Filter-All/releases/latest">Download for Windows</a></p>
+  <section>
+    <h2>Loud broadband noise</h2>
+    <p>Dense noise across the whole spectrum, almost as strong as the voice.</p>
+    <img src="img/1.png" width="1280" height="320" alt="Spectrograms of example 1, before and after filtering">
+    <div class="pair">
+      <figure><figcaption>Before</figcaption><audio controls preload="none" src="audio/1-before.flac" aria-label="Example 1, before"></audio></figure>
+      <figure><figcaption>After</figcaption><audio controls preload="none" src="audio/1-after.flac" aria-label="Example 1, after"></audio></figure>
+    </div>
+    <p class="m">Background level: −34 → −72 dBFS (38 dB lower)</p>
+  </section>
+  <section>
+    <h2>Low rumble and clicks</h2>
+    <p>Steady rumble with sharp transients before the speaker starts.</p>
+    <img src="img/2.png" width="1280" height="320" alt="Spectrograms of example 2, before and after filtering">
+    <div class="pair">
+      <figure><figcaption>Before</figcaption><audio controls preload="none" src="audio/2-before.flac" aria-label="Example 2, before"></audio></figure>
+      <figure><figcaption>After</figcaption><audio controls preload="none" src="audio/2-after.flac" aria-label="Example 2, after"></audio></figure>
+    </div>
+    <p class="m">Background level: −31 → −65 dBFS (34 dB lower)</p>
+  </section>
+  <section>
+    <h2>Mixed background sounds</h2>
+    <p>Tonal background sounds that overlap with speech.</p>
+    <img src="img/3.png" width="1280" height="320" alt="Spectrograms of example 3, before and after filtering">
+    <div class="pair">
+      <figure><figcaption>Before</figcaption><audio controls preload="none" src="audio/3-before.flac" aria-label="Example 3, before"></audio></figure>
+      <figure><figcaption>After</figcaption><audio controls preload="none" src="audio/3-after.flac" aria-label="Example 3, after"></audio></figure>
+    </div>
+    <p class="m">Background level: −29 → −48 dBFS (19 dB lower)</p>
+  </section>
+  <section>
+    <h2>Hard case: noise covers the voice</h2>
+    <p>Very loud noise. It is strongly reduced, but the voice loses some high-frequency detail.</p>
+    <img src="img/4.png" width="1280" height="320" alt="Spectrograms of example 4, before and after filtering">
+    <div class="pair">
+      <figure><figcaption>Before</figcaption><audio controls preload="none" src="audio/4-before.flac" aria-label="Example 4, before"></audio></figure>
+      <figure><figcaption>After</figcaption><audio controls preload="none" src="audio/4-after.flac" aria-label="Example 4, after"></audio></figure>
+    </div>
+    <p class="m">Background level: −26 → −38 dBFS (12 dB lower)</p>
+  </section>
+  <footer>
+    <p>Background level is the average of the quietest 15% of 20 ms frames in each clip. Processed clips are shifted by the model's 40 ms delay so both versions line up.</p>
+    <p>Original recordings: Valentini-Botinhao, C. (2017), <a href="https://doi.org/10.7488/ds/2117">Noisy speech database for training speech enhancement algorithms and TTS models</a>, University of Edinburgh, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. "After" clips are modified by DPDF Filter.</p>
+  </footer>
+</main></body></html>

@@ -6,8 +6,8 @@
 AppId={{6C1E2D4A-8F3B-4B7E-9A1D-5C2E9B7F1A01}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=blockdev2
-AppPublisherURL=https://github.com/blockdev2/DPDF-Filter-All
+AppPublisher=pomishi
+AppPublisherURL=https://github.com/pomishi/DPDF-Filter-All
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 PrivilegesRequired=lowest

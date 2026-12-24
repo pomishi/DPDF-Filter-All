@@ -84,7 +84,7 @@ class Filter:
         # attenuation limit: mix some dry signal back in (same formula as DeepFilter's atten_lim)
         lim = float(cfg["attn_limit_db"])
         self.dry = 10 ** (-lim / 20) if lim > 0 else 0.0
-        self.delay = np.zeros(0, np.float32)  # dry samples aligned with the enhancer's output delay
+        self.delay = np.zeros(4 * BLOCK, np.float32)  # dry signal, delayed to match the model's 4-hop (40 ms) lag
         self.buf = np.zeros(0, np.float32)
         self.lock = threading.Lock()
         out_dev = find_device(cfg["output"], "output")
@@ -103,7 +103,7 @@ class Filter:
         if not self.enabled:
             y = dry
         elif self.dry:
-            y = y + self.dry * dry
+            y = (1 - self.dry) * y + self.dry * dry
         with self.lock:
             self.buf = np.concatenate([self.buf, y])[-MAX_QUEUE:]
 
