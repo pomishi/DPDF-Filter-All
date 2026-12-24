@@ -1,6 +1,6 @@
 ; Inno Setup script: builds Output\DPDF-Filter-Setup.exe from the PyInstaller folder in dist\
 #define AppName "DPDF Filter"
-#define AppVersion "1.0.2"
+#define AppVersion "1.0.3"
 
 [Setup]
 AppId={{6C1E2D4A-8F3B-4B7E-9A1D-5C2E9B7F1A01}
@@ -27,6 +27,7 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 
 [Files]
 Source: "dist\{#AppName}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppName}.exe"

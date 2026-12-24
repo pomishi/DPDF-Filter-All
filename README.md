@@ -198,6 +198,6 @@ The app captures audio at 48 kHz in 10 ms blocks. Each block goes through DPDFNe
 
 ## Credits
 
-- **Model:** [DPDFNet](https://github.com/ceva-ip/DPDFNet) by Ceva ([paper](https://arxiv.org/abs/2512.16420)), Apache License 2.0. DPDF Filter is an independent project, not affiliated with Ceva.
+- **Model:** [DPDFNet](https://github.com/ceva-ip/DPDFNet) by Ceva ([paper](https://arxiv.org/abs/2512.16420)), [Apache License 2.0](licenses/DPDFNet-LICENSE.txt). DPDF Filter is an independent project, not affiliated with Ceva.
 - **Libraries:** [ONNX Runtime](https://onnxruntime.ai/), [sounddevice](https://python-sounddevice.readthedocs.io/) and [pystray](https://github.com/moses-palmer/pystray).
 - **Audio examples:** Valentini-Botinhao, C. (2017), [Noisy speech database for training speech enhancement algorithms and TTS models](https://doi.org/10.7488/ds/2117), University of Edinburgh, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The "after" clips are modified by DPDF Filter.
