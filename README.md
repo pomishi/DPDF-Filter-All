@@ -196,6 +196,10 @@ The app captures audio at 48 kHz in 10 ms blocks. Each block goes through DPDFNe
 
 </details>
 
+## License
+
+DPDF Filter is released under the [MIT License](LICENSE). The DPDFNet model and the audio examples keep their own licenses, listed below.
+
 ## Credits
 
 - **Model:** [DPDFNet](https://github.com/ceva-ip/DPDFNet) by Ceva ([paper](https://arxiv.org/abs/2512.16420)), [Apache License 2.0](licenses/DPDFNet-LICENSE.txt). DPDF Filter is an independent project, not affiliated with Ceva.
